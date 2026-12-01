@@ -283,7 +283,7 @@ impl ColorAnimator {
                     self.animated_tokens.high_contrast_text;
                 style.visuals.extreme_bg_color = self.animated_tokens.app_background; // e.g. TextEdit background
                 style.visuals.faint_bg_color = self.animated_tokens.app_background; // striped grid is originally from_additive_luminance(5)
-                style.visuals.code_bg_color = self.animated_tokens.ui_element_background;
+                style.visuals.code.bg_color = self.animated_tokens.ui_element_background;
                 style.visuals.window_fill = self.animated_tokens.subtle_background;
                 style.visuals.window_stroke.color =
                     self.animated_tokens.subtle_borders_and_separators;
@@ -342,7 +342,7 @@ impl ColorAnimator {
         style.visuals.widgets.open.fg_stroke.color = self.animated_tokens.high_contrast_text;
         style.visuals.extreme_bg_color = self.animated_tokens.app_background; // e.g. TextEdit background
         style.visuals.faint_bg_color = self.animated_tokens.app_background; // striped grid is originally from_additive_luminance(5)
-        style.visuals.code_bg_color = self.animated_tokens.ui_element_background;
+        style.visuals.code.bg_color = self.animated_tokens.ui_element_background;
         style.visuals.window_fill = self.animated_tokens.subtle_background;
         style.visuals.window_stroke.color = self.animated_tokens.subtle_borders_and_separators;
         style.visuals.panel_fill = self.animated_tokens.subtle_background;
