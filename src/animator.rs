@@ -76,6 +76,11 @@ impl ColorAnimator {
             }
         }
     }
+    /// True from the start of a color animation until it has finished.
+    #[must_use]
+    pub const fn is_animating(&self) -> bool {
+        !self.animation_done
+    }
     pub(crate) const fn set_time(&mut self, new_time: f32) {
         self.animation_time = new_time;
     }
@@ -85,11 +90,13 @@ impl ColorAnimator {
         self.anim_id = Some(anim_id);
     }
     pub(crate) fn start(&mut self, ctx: &Context) {
+        // `progress` describes the running animation; without this reset it keeps the 1.0 of
+        // the previous one until the next frame, so `progress == 1.0` would end it at once.
+        self.progress = 0.0;
         self.animation_done = false;
         if self.animation_in_progress {
             self.restart(ctx);
         } else {
-            self.animation_done = false;
             self.animation_in_progress = true;
         }
     }
