@@ -244,76 +244,15 @@ impl ColorAnimator {
             interpolate_color(self.tokens.on_accent, tokens.on_accent, self.progress);
         self.shadow = interpolate_color(self.shadow, shadow, self.progress);
 
-        match self.apply_to {
-            ApplyTo::Global | ApplyTo::Local => {
-                style.visuals.text_cursor.stroke.color = self.animated_tokens.low_contrast_text;
-                style.visuals.selection.bg_fill = self.animated_tokens.solid_backgrounds;
-                style.visuals.selection.stroke.color = self.animated_tokens.on_accent;
-                style.visuals.widgets.noninteractive.weak_bg_fill =
-                    self.animated_tokens.subtle_background;
-                style.visuals.widgets.noninteractive.bg_fill =
-                    self.animated_tokens.subtle_background;
-                style.visuals.widgets.noninteractive.bg_stroke.color =
-                    self.animated_tokens.subtle_borders_and_separators; // separators, indentation lines
-                style.visuals.widgets.noninteractive.fg_stroke.color =
-                    self.animated_tokens.low_contrast_text; // normal text color;
-                style.visuals.widgets.inactive.weak_bg_fill =
-                    self.animated_tokens.ui_element_background; // button background
-                style.visuals.widgets.inactive.bg_fill = self.animated_tokens.ui_element_background; // checkbox background
-                style.visuals.widgets.inactive.bg_stroke.color =
-                    self.animated_tokens.ui_element_background;
-                style.visuals.widgets.inactive.fg_stroke.color =
-                    self.animated_tokens.low_contrast_text; // button text
-                style.visuals.widgets.hovered.weak_bg_fill =
-                    self.animated_tokens.hovered_ui_element_background;
-                style.visuals.widgets.hovered.bg_fill =
-                    self.animated_tokens.hovered_ui_element_background;
-                style.visuals.widgets.hovered.bg_stroke.color =
-                    self.animated_tokens.hovered_ui_element_border; // e.g. hover over window edge or button
-                style.visuals.widgets.hovered.fg_stroke.color =
-                    self.animated_tokens.high_contrast_text;
-                style.visuals.widgets.active.weak_bg_fill =
-                    self.animated_tokens.active_ui_element_background;
-                style.visuals.widgets.active.bg_fill =
-                    self.animated_tokens.active_ui_element_background;
-                style.visuals.widgets.active.bg_stroke.color =
-                    self.animated_tokens.ui_element_border_and_focus_rings;
-                style.visuals.widgets.active.fg_stroke.color =
-                    self.animated_tokens.high_contrast_text;
-                style.visuals.widgets.open.weak_bg_fill =
-                    self.animated_tokens.active_ui_element_background;
-                style.visuals.widgets.open.bg_fill =
-                    self.animated_tokens.active_ui_element_background;
-                style.visuals.widgets.open.bg_stroke.color =
-                    self.animated_tokens.ui_element_border_and_focus_rings;
-                style.visuals.widgets.open.fg_stroke.color =
-                    self.animated_tokens.high_contrast_text;
-                style.visuals.extreme_bg_color = self.animated_tokens.app_background; // e.g. TextEdit background
-                style.visuals.faint_bg_color = self.animated_tokens.app_background; // striped grid is originally from_additive_luminance(5)
-                style.visuals.code.bg_color = self.animated_tokens.ui_element_background;
-                style.visuals.window_fill = self.animated_tokens.subtle_background;
-                style.visuals.window_stroke.color =
-                    self.animated_tokens.subtle_borders_and_separators;
-                style.visuals.panel_fill = self.animated_tokens.subtle_background;
-                style.visuals.hyperlink_color = self.animated_tokens.hovered_solid_backgrounds;
-                style.visuals.window_shadow.color = self.shadow;
-
-                // reset old values and flag of animate value
-                if self.progress == 1.0 {
-                    self.tokens = self.animated_tokens;
-                    self.animation_done = true;
-                    self.animation_in_progress = false;
-                    self.token_shift = !self.token_shift;
-                }
-            }
-            ApplyTo::ExtraScale => {
-                if self.progress == 1.0 {
-                    self.tokens = self.animated_tokens;
-                    self.animation_done = true;
-                    self.animation_in_progress = false;
-                    self.token_shift = !self.token_shift;
-                }
-            }
+        if matches!(self.apply_to, ApplyTo::Global | ApplyTo::Local) {
+            self.apply_local_ui(style);
+        }
+        // reset old values and flag of animate value
+        if self.progress == 1.0 {
+            self.tokens = self.animated_tokens;
+            self.animation_done = true;
+            self.animation_in_progress = false;
+            self.token_shift = !self.token_shift;
         }
     }
     const fn apply_local_ui(&self, style: &mut egui::style::Style) {
