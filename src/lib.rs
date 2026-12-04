@@ -12,6 +12,7 @@
 pub(crate) mod animator;
 pub(crate) mod apca;
 pub(crate) mod color_space;
+pub(crate) mod icons;
 pub(crate) mod scales;
 pub mod tokens;
 /// Some predefined themes
@@ -314,27 +315,37 @@ impl Colorix {
     /// WARNING: don't use the `light_dark` buttons that egui provides.
     /// That will override the themes from this crate. It needs the size for the button in f32
     pub fn light_dark_toggle_button(&mut self, ui: &mut Ui, size: f32) {
-        #![allow(clippy::collapsible_else_if)]
-        if self.dark_mode() {
-            if ui
-                .add(egui::Button::new(egui::RichText::new("☀").size(size)).frame(false))
-                .on_hover_text("Switch to light mode")
-                .clicked()
-            {
-                self.set_colorix_mode(false);
-                self.set_ui_mode(ui, false);
-                self.match_and_update_colors(ui);
-            }
+        self.light_dark_toggle(ui, size, true);
+    }
+
+    /// The light/dark toggle with a choice of icons. With `colored`, the sun and the moon are
+    /// emoji, as in `light_dark_toggle_button`: in colour where egui finds a colour emoji font,
+    /// as on macOS since egui 0.38. Without, they are drawn in black and white in the text
+    /// colour, as egui showed them before.
+    /// WARNING: don't use the `light_dark` buttons that egui provides.
+    pub fn light_dark_toggle(&mut self, ui: &mut Ui, size: f32, colored: bool) {
+        let dark = self.dark_mode();
+        let response = if colored {
+            let icon = if dark { "☀" } else { "🌙" };
+            ui.add(egui::Button::new(egui::RichText::new(icon).size(size)).frame(false))
         } else {
-            if ui
-                .add(egui::Button::new(egui::RichText::new("🌙").size(size)).frame(false))
-                .on_hover_text("Switch to dark mode")
-                .clicked()
-            {
-                self.set_colorix_mode(true);
-                self.set_ui_mode(ui, true);
-                self.match_and_update_colors(ui);
-            }
+            let padding = ui.spacing().button_padding;
+            let desired = egui::Vec2::splat(size) + 2.0 * padding;
+            let (rect, response) = ui.allocate_exact_size(desired, egui::Sense::click());
+            let color = ui.style().interact(&response).text_color();
+            let paint = if dark { icons::sun } else { icons::moon };
+            paint(ui.painter(), rect.shrink2(padding), color);
+            response
+        };
+        let hover = if dark {
+            "Switch to light mode"
+        } else {
+            "Switch to dark mode"
+        };
+        if response.on_hover_text(hover).clicked() {
+            self.set_colorix_mode(!dark);
+            self.set_ui_mode(ui, !dark);
+            self.match_and_update_colors(ui);
         }
     }
 

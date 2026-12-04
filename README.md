@@ -60,6 +60,9 @@ Several utility tools are available.
 ```rust
 // use the provided function 'light_dark_toggle_button' for switching between light and dark mode. Don't use one from egui, it will revert to the egui theme.
 app.colorix.light_dark_toggle_button(ui, 14.);
+// or choose the icons: emoji (`true`, as above; in colour where egui finds a colour emoji font)
+// or a sun and a moon drawn in black and white (`false`)
+app.colorix.light_dark_toggle(ui, 14., false);
 
 // A color picker for a custom color. 
 // NOTE: the color picker is clamped to suitable ranges. 
