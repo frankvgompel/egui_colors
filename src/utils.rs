@@ -120,7 +120,52 @@ pub const SEVENTIES: Theme = [
     ThemeColor::Gray,
 ];
 
-pub const THEMES: [Theme; 8] = [
+pub const LAGOON: Theme = [
+    ThemeColor::Cyan,
+    ThemeColor::Cyan,
+    ThemeColor::Teal,
+    ThemeColor::Cyan,
+    ThemeColor::Teal,
+    ThemeColor::Teal,
+    ThemeColor::Cyan,
+    ThemeColor::Teal,
+    ThemeColor::Tomato,
+    ThemeColor::Tomato,
+    ThemeColor::Gray,
+    ThemeColor::Teal,
+];
+
+pub const NORDIC: Theme = [
+    ThemeColor::Gray,
+    ThemeColor::Blue,
+    ThemeColor::Indigo,
+    ThemeColor::Gray,
+    ThemeColor::Blue,
+    ThemeColor::Gray,
+    ThemeColor::Indigo,
+    ThemeColor::Blue,
+    ThemeColor::Custom([214, 64, 64]),
+    ThemeColor::Custom([214, 64, 64]),
+    ThemeColor::Gray,
+    ThemeColor::Indigo,
+];
+
+pub const BERRY: Theme = [
+    ThemeColor::Gray,
+    ThemeColor::Pink,
+    ThemeColor::Plum,
+    ThemeColor::Plum,
+    ThemeColor::Crimson,
+    ThemeColor::Plum,
+    ThemeColor::Ruby,
+    ThemeColor::Crimson,
+    ThemeColor::Jade,
+    ThemeColor::Jade,
+    ThemeColor::Gray,
+    ThemeColor::Plum,
+];
+
+pub const THEMES: [Theme; 11] = [
     EGUI_THEME,
     INDIGO_JADE,
     GRASS_BRONZE,
@@ -129,6 +174,9 @@ pub const THEMES: [Theme; 8] = [
     SEVENTIES,
     OFFICE_GRAY,
     VERMILLION,
+    LAGOON,
+    NORDIC,
+    BERRY,
 ];
 
 pub(crate) const LABELS: [&str; 12] = [
@@ -146,7 +194,7 @@ pub(crate) const LABELS: [&str; 12] = [
     "high contrast text",
 ];
 
-pub(crate) const THEME_NAMES: [&str; 8] = [
+pub(crate) const THEME_NAMES: [&str; 11] = [
     "Egui",
     "Indigo/jade",
     "Grass/bronze",
@@ -155,4 +203,7 @@ pub(crate) const THEME_NAMES: [&str; 8] = [
     "Seventies",
     "Office Gray",
     "Vermillion",
+    "Lagoon",
+    "Nordic",
+    "Berry",
 ];
