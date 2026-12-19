@@ -426,11 +426,19 @@ impl Colorix {
             ThemeColor::Orange,
             ThemeColor::Custom(self.scales.custom()),
         ];
+        let dark_mode = self.dark_mode();
         ui.vertical(|ui| {
             for (i, label) in LABELS.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let color_edit_size = egui::vec2(40.0, 18.0);
-                    if let Some(ThemeColor::Custom(rgb)) = self.theme.get_mut(i) {
+                    let editable = match self.theme.get_mut(i) {
+                        Some(ThemeColor::Custom(rgb)) => Some(rgb),
+                        Some(ThemeColor::CustomPair(light, dark)) => {
+                            Some(if dark_mode { dark } else { light })
+                        }
+                        _ => None,
+                    };
+                    if let Some(rgb) = editable {
                         let re = ui.color_edit_button_srgb(rgb);
                         if re.changed() {
                             self.update_color(ui, i);
@@ -518,5 +526,16 @@ impl Colorix {
     #[must_use]
     pub const fn theme(&self) -> &Theme {
         &self.theme
+    }
+
+    /// Light mode only: swaps the app background and ui element background steps, so raised
+    /// surfaces (cards, buttons) are lighter than the app background, as in dark mode.
+    /// Call it before `animated()`.
+    #[must_use]
+    pub fn alt_bg(mut self, ctx: &Context) -> Self {
+        self.scales.alt_bg = true;
+        let ctx = (self.apply_to != ApplyTo::Local).then_some(ctx);
+        self.update_colors(ctx, None);
+        self
     }
 }

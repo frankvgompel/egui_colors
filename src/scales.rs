@@ -14,6 +14,7 @@ pub struct Scales {
     pub srgb: LinSrgb,
     pub scale: [Color32; 12],
     pub dark_mode: bool,
+    pub alt_bg: bool,
 }
 
 impl Scales {
@@ -22,7 +23,7 @@ impl Scales {
     }
 
     pub fn process_color(&mut self, v: ThemeColor) {
-        self.srgb = v.get_srgb();
+        self.srgb = v.get_srgb(self.dark_mode);
         self.draw_scale();
     }
 
@@ -124,6 +125,10 @@ impl Scales {
         for i in 0..12 {
             let [r, g, b]: [u8; 3] = self.okhsl[i].to_u8();
             self.scale[i] = Color32::from_rgb(r, g, b);
+        }
+        if self.alt_bg {
+            // raised surfaces lighter than the app background, as in dark mode
+            self.scale.swap(0, 2);
         }
     }
 

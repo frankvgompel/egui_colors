@@ -1,4 +1,4 @@
-use crate::{Theme, tokens::ThemeColor};
+use crate::{Theme, tokens::ThemeColor::{self, CustomPair}};
 
 pub const VERMILLION: Theme = [
     ThemeColor::Gold,
@@ -150,19 +150,19 @@ pub const NORDIC: Theme = [
     ThemeColor::Indigo,
 ];
 
-pub const BERRY: Theme = [
-    ThemeColor::Gray,
-    ThemeColor::Pink,
-    ThemeColor::Plum,
-    ThemeColor::Plum,
-    ThemeColor::Crimson,
-    ThemeColor::Plum,
-    ThemeColor::Ruby,
-    ThemeColor::Crimson,
-    ThemeColor::Jade,
-    ThemeColor::Jade,
-    ThemeColor::Gray,
-    ThemeColor::Plum,
+const MYSTIC_VIOLET: [u8; 3] = [76, 42, 133];
+const ICY_AQUA: [u8; 3] = [188, 237, 246];
+
+const BG: ThemeColor = CustomPair([155, 137, 164], [225, 135, 255]); // canvas, panel, card, chip
+const LINE: ThemeColor = CustomPair([147, 142, 151], [35, 15, 40]);
+const BORDER: ThemeColor = CustomPair([3, 1, 6], [179, 152, 195]);
+const ACCENT: ThemeColor = CustomPair(MYSTIC_VIOLET, ICY_AQUA);
+const LINK: ThemeColor = CustomPair([84, 48, 146], [168, 177, 243]);
+const TEXT_SOFT: ThemeColor = CustomPair([94, 78, 102], [161, 143, 178]);
+const TEXT: ThemeColor = CustomPair([114, 0, 143], [215, 200, 230]);
+
+pub const BLACKCURRANT: Theme = [
+    BG, BG, BG, BG, BG, LINE, BORDER, BORDER, ACCENT, LINK, TEXT_SOFT, TEXT,
 ];
 
 pub const THEMES: [Theme; 11] = [
@@ -176,7 +176,7 @@ pub const THEMES: [Theme; 11] = [
     VERMILLION,
     LAGOON,
     NORDIC,
-    BERRY,
+    BLACKCURRANT,
 ];
 
 pub(crate) const LABELS: [&str; 12] = [
@@ -205,5 +205,5 @@ pub(crate) const THEME_NAMES: [&str; 11] = [
     "Vermillion",
     "Lagoon",
     "Nordic",
-    "Berry",
+    "Blackcurrant",
 ];

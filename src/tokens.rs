@@ -219,17 +219,24 @@ pub enum ThemeColor {
     Gold,
     Orange,
     Custom([u8; 3]),
+    /// A custom base colour per mode: `CustomPair(light, dark)`.
+    CustomPair([u8; 3], [u8; 3]),
 }
 
 impl ThemeColor {
-    pub(crate) fn get_srgb(self) -> LinSrgb {
-        LinSrgb::into_linear(self.rgb())
+    pub(crate) fn get_srgb(self, dark_mode: bool) -> LinSrgb {
+        LinSrgb::into_linear(self.rgb_in(dark_mode))
     }
-    /// Returns the rgb values of this preset.
+    /// Returns the rgb values of this preset; for a `CustomPair` the light one.
     ///
     /// Useful for example if you want to serialize the color theme.
     #[must_use]
     pub const fn rgb(&self) -> [u8; 3] {
+        self.rgb_in(false)
+    }
+    /// Returns the rgb values this preset uses in light or dark mode.
+    #[must_use]
+    pub const fn rgb_in(&self, dark_mode: bool) -> [u8; 3] {
         match *self {
             Self::Gray => [117, 117, 117],
             Self::EguiBlue => [0, 109, 143],
@@ -253,9 +260,17 @@ impl ThemeColor {
             Self::Bronze => [161, 128, 114],
             Self::Gold => [151, 131, 101],
             Self::Orange => [247, 107, 21],
-            Self::Custom([r, g, b]) => [r, g, b],
+            Self::Custom(rgb) => rgb,
+            Self::CustomPair(light, dark) => {
+                if dark_mode {
+                    dark
+                } else {
+                    light
+                }
+            }
         }
     }
+
     #[allow(clippy::must_use_candidate)]
     pub const fn label(self) -> &'static str {
         match self {
@@ -282,6 +297,7 @@ impl ThemeColor {
             Self::Gold => "Gold",
             Self::Orange => "Orange",
             Self::Custom(_) => "Custom",
+            Self::CustomPair(..) => "Custom pair",
         }
     }
 }
