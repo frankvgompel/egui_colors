@@ -1,4 +1,7 @@
-use crate::{Theme, tokens::ThemeColor::{self, CustomPair}};
+use crate::{
+    Theme,
+    tokens::ThemeColor::{self, CustomPair},
+};
 
 pub const VERMILLION: Theme = [
     ThemeColor::Gold,
