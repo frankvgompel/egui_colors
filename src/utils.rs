@@ -156,7 +156,7 @@ pub const NORDIC: Theme = [
 const MYSTIC_VIOLET: [u8; 3] = [76, 42, 133];
 const ICY_AQUA: [u8; 3] = [188, 237, 246];
 
-const BG: ThemeColor = CustomPair([155, 137, 164], [225, 135, 255]); // canvas, panel, card, chip
+const BG: ThemeColor = CustomPair([155, 137, 164], [105, 90, 115]); // canvas, panel, card, chip
 const LINE: ThemeColor = CustomPair([147, 142, 151], [35, 15, 40]);
 const BORDER: ThemeColor = CustomPair([3, 1, 6], [179, 152, 195]);
 const ACCENT: ThemeColor = CustomPair(MYSTIC_VIOLET, ICY_AQUA);
